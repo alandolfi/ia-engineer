@@ -1,0 +1,33 @@
+# AI Engineering
+
+A workspace for AI engineering experiments, prototypes, and learning projects.
+
+## Getting Started
+
+```bash
+git clone <repository-url>
+cd ai-eng
+```
+
+To inspect the repository and start working locally:
+
+```bash
+ls
+code .
+```
+
+Para ejecutar el proyecto Python:
+
+```bash
+uv run main.py
+```
+
+Add project-specific setup and run instructions as the workspace evolves.
+
+## Contributing
+
+Contributions are welcome. Please keep experiments focused, document setup requirements, and add tests when applicable.
+
+## License
+
+Add a license for this project.
