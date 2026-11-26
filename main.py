@@ -12,20 +12,22 @@ def stats(docs: list[dict]) -> dict:
     total_docs = len(docs)
     total_words = sum(len(doc.get("content", "").split()) for doc in docs)
     avg_words_per_doc = round(total_words / total_docs if total_docs > 0 else 0, 1)
+    longest_doc = max(docs, key=lambda d: len(d.get("content").split()))["title"]
 
     return {
         "total_documents": total_docs,
         "total_words": total_words,
         "average_words_per_document": avg_words_per_doc,
+        "longest_document": longest_doc,
     }
 
 
-def group_by_tag(docs: list[dict]) -> dict:
+def group_by_tag(docs: list[dict]) -> dict[str, list[dict]]:
     tag_groups: dict[str, list[dict]] = defaultdict(list)
     for doc in docs:
         for tag in doc.get("tags", []):
-            tag_groups[tag].append(doc)
-    return tag_groups
+            tag_groups[tag].append(doc["title"])
+    return dict(tag_groups)
 
 
 def chunk(text: str, size: int, overlap: int = 0) -> Iterator[str]:
@@ -63,5 +65,3 @@ if __name__ == "__main__":
     text_chunks = chunk(largo, size=6, overlap=3)
     for chunks_text in text_chunks:
         print("Chunk:", chunks_text)
-
-    print("Text Chunks:", text_chunks)
