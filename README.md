@@ -26,6 +26,9 @@ Add project-specific setup and run instructions as the workspace evolves.
 
 ## Contributing
 
+## Avances
+ - ** Semana 0 - Session 1: ** carga de documentos JSON,estadisticas, agrupacion por etiquetas y troceado de texto con solapamiento.
+
 Contributions are welcome. Please keep experiments focused, document setup requirements, and add tests when applicable.
 
 ## License

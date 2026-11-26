@@ -10,7 +10,8 @@
       "aventura",
       "dragones",
       "clásico"
-    ]
+    ],
+    "year": 1937
   },
   {
     "title": "El Señor de los Anillos: La Comunidad del Anillo",
@@ -22,7 +23,8 @@
       "el señor de los anillos",
       "trilogía",
       "aventura"
-    ]
+    ],
+    "year": 1990
   },
   {
     "title": "El Señor de los Anillos: Las Dos Torres",
@@ -34,7 +36,8 @@
       "el señor de los anillos",
       "trilogía",
       "guerra"
-    ]
+    ],
+    "year": 1992
   },
   {
     "title": "El Señor de los Anillos: El Retorno del Rey",
