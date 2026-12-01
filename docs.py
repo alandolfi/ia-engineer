@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 from collections.abc import Iterator
 from collections import defaultdict
@@ -9,12 +8,15 @@ from models import Document, Stats, Chunk
 
 _docs_adapter = TypeAdapter(list[Document])
 
-def load_docs(path) -> list[Document]:
-    
+def load_docs(path) -> list[Document]:    
     return _docs_adapter.validate_json(Path(path).read_text(encoding="utf-8"))
 
 
 def stats(docs: list[Document]) -> Stats:
+
+    if not docs:
+        raise ValueError("No documents to calculate statistics")
+
     total_docs = len(docs)
     total_words = sum(len(doc.content.split()) for doc in docs)
     avg_words_per_doc = round(total_words / total_docs if total_docs > 0 else 0, 1)
