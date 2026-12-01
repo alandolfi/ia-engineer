@@ -3,6 +3,7 @@ import time
 
 from docs import chunk_document, load_docs, stats, group_by_tag
 from models import Chunk
+from processing import summarize_all
 
 async def main():
     # Example usage
@@ -23,9 +24,15 @@ async def main():
     print("Chunking documents...", start_chunks_read_time)
     for doc in documents:
         list_of_chunks.extend(chunk_document(doc, size=30, overlap=5))
-
     end_chunks_read_time = time.perf_counter()
     print(f"Chunking completed in {end_chunks_read_time - start_chunks_read_time:.4f} seconds")  
+
+    start_summarization_time = time.perf_counter()
+    print("Summarizing chunks...", start_summarization_time)
+    summarized_chunks = await summarize_all(list_of_chunks, max_concurrent=5)       
+    end_summarization_time = time.perf_counter()
+    print("Summarized Chunks:", summarized_chunks)
+    print(f"Summarization completed in {end_summarization_time - start_summarization_time:.4f} seconds")
 
 if __name__ == "__main__":
     asyncio.run(main())
