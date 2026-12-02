@@ -22,6 +22,13 @@ class TestFakeSummarize:
         assert "#2" in result
         assert "hola mundo" in result
 
+    @pytest.mark.asyncio
+    async def test_returns_5_words(self, sample_chunks):
+        c = Chunk(doc_title="Mi Doc", index=2, text="hola mundo mas texto para probar el limite de palabras", word_count=10)
+        result = await fake_summarize(c)
+        resumen = result.split(": ", 1)[1].removesuffix("...")
+        assert len(resumen.split()) == 5        
+
 
 class TestSummarizeAll:
     @pytest.mark.asyncio
@@ -41,12 +48,23 @@ class TestSummarizeAll:
         assert len(results) == 3
     
     @pytest.mark.asyncio
-    async def test_summarize_all_respects_concurrency_5_words(self, sample_chunks):
-        # armo el test para el caso que retorne 5 palabras por chunk pero solo para el chunk que tiene mas palabras
-        results = await summarize_all(sample_chunks, max_concurrent=2)    
-        resumen = results[2].split(": ", 1)[1].removesuffix("...")
-        assert len(results) == 3
-        assert len(resumen.split()) == 5
+    async def test_semaforo_limita_concurrencia(self, monkeypatch):
+        en_curso = 0
+        maximo = 0
+
+        async def fake(chunk):
+            nonlocal en_curso, maximo
+            en_curso += 1
+            maximo = max(maximo, en_curso)
+            await asyncio.sleep(0.01)
+            en_curso -= 1
+            return "ok"
+
+        monkeypatch.setattr("processing.fake_summarize", fake)
+        chunks = [Chunk(doc_title="D", index=i, text="hola", word_count=1) for i in range(10)]
+        await summarize_all(chunks, max_concurrent=3)
+        assert maximo == 3, f"maximo fue {maximo}"
+
 
 
 
