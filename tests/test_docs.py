@@ -28,9 +28,15 @@ class TestLoadDocs:
         result = load_docs(str(file))
         assert result == []
 
-    def test_load_docs_invalid_json(self, tmp_path):
-        file = tmp_path / "bad.json"
+    def test_load_docs_invalid_document(self, tmp_path):
+        file = tmp_path / "badDocument.json"
         file.write_text('[{"title": "", "content": "contenido suficiente para validar"}]', encoding="utf-8")
+        with pytest.raises(ValidationError):
+            load_docs(str(file))
+
+    def test_load_docs_invalid_json(self, tmp_path):
+        file = tmp_path / "badJson.json"
+        file.write_text('not json', encoding="utf-8")
         with pytest.raises(ValidationError):
             load_docs(str(file))
 
