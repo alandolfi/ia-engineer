@@ -1,4 +1,5 @@
 import pytest
+import asyncio
 from models import Chunk
 from processing import fake_summarize, summarize_all
 
@@ -38,3 +39,21 @@ class TestSummarizeAll:
     async def test_summarize_all_respects_concurrency(self, sample_chunks):
         results = await summarize_all(sample_chunks, max_concurrent=1)
         assert len(results) == 3
+
+    @pytest.mark.asyncio
+    async def test_semaforo_limita_concurrencia(self, monkeypatch):
+        en_curso = 0
+        maximo = 0
+
+        async def fake(chunk):
+            nonlocal en_curso, maximo
+            en_curso += 1
+            maximo = max(maximo, en_curso)
+            await asyncio.sleep(0.01)
+            en_curso -= 1
+            return "ok"
+
+        monkeypatch.setattr("processing.fake_summarize", fake)
+        chunks = [Chunk(doc_title="D", index=i, text="hola", word_count=1) for i in range(10)]
+        await summarize_all(chunks, max_concurrent=10)
+        assert  maximo > 3

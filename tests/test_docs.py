@@ -1,4 +1,5 @@
 import json
+from pydantic import ValidationError
 import pytest
 from models import Document, Stats, Chunk
 from docs import load_docs, stats, group_by_tag, chunk, chunk_document
@@ -29,8 +30,8 @@ class TestLoadDocs:
 
     def test_load_docs_invalid_json(self, tmp_path):
         file = tmp_path / "bad.json"
-        file.write_text("not json", encoding="utf-8")
-        with pytest.raises(Exception):
+        file.write_text('[{"title": "", "content": "contenido suficiente para validar"}]', encoding="utf-8")
+        with pytest.raises(ValidationError):
             load_docs(str(file))
 
     def test_load_docs_file_not_found(self):
