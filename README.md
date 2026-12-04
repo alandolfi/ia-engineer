@@ -31,6 +31,17 @@ Add project-specific setup and run instructions as the workspace evolves.
 
 Contributions are welcome. Please keep experiments focused, document setup requirements, and add tests when applicable.
 
+ - **Semana 0 · Sesión 1:** carga de documentos JSON, estadísticas, agrupación
+  por etiquetas y troceado de texto con solapamiento (base para RAG).
+ - **Semana 0 · Sesión 2:** modelos validados con Pydantic, procesamiento
+  asíncrono con límite de concurrencia (Semaphore) y tests con pytest.
+
+| max_concurrent | Tiempo |
+| --- | --- |
+| 1 | ... s |
+| 5 | ... s |
+| 10 | ... s |
+
 ## License
 
 Add a license for this project.
