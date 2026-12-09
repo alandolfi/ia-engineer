@@ -15,10 +15,8 @@ class DocumentStore:
             if tag is None or tag in doc.tags
         ]
 
-    def get(self, doc_id: int) -> Document | None:
-        if 1 <= doc_id < len(self._docs)+1:
-            return self._docs[doc_id]
-        return None
+    def get(self, doc_id: int) -> Document | None:        
+        return self._docs.get(doc_id)
 
     def add(self, document: Document):
         doc_id = self._next_id

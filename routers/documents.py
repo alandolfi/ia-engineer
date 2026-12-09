@@ -18,7 +18,7 @@ class DocumentFilters(BaseModel):
 
 
 
-@router.get("/")
+@router.get("")
 async def list_documents(filters: Annotated[DocumentFilters, Query()], store: StoreDep) -> list[DocumentSummary]:
     documents = store.list(tag=filters.tag)
     
@@ -51,7 +51,7 @@ async def create_document(doc: Document, store: StoreDep) -> DocumentDetail:
     )
 
 @router.post("/{doc_id}/summarize")
-async def sumarize_document(doc_id:int, params: SummarizeRequest, store: StoreDep) -> SummarizeResponse:
+async def summarize_document(doc_id:int, params: SummarizeRequest, store: StoreDep) -> SummarizeResponse:
     document = store.get(doc_id)
 
     if document is None:
