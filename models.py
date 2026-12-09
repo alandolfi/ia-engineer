@@ -2,6 +2,7 @@ from pydantic import Field, field_validator, BaseModel
 
 
 class Document(BaseModel):
+    id: int | None = None
     title: str = Field(max_length=200, min_length=1)
     content: str = Field(min_length=20)
     tags: list[str] = Field(default_factory=list)
