@@ -1,10 +1,13 @@
-from fastapi import FastAPI
-from routers.documents import router as documents_router
-from routers.tags import router as tags_router
-from routers.stats import router as stats_router
-from store import DocumentStore
-from docs import load_docs
 from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from docs import load_docs
+from routers.documents import router as documents_router
+from routers.stats import router as stats_router
+from routers.tags import router as tags_router
+from store import DocumentStore
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

@@ -1,9 +1,10 @@
 import asyncio
 import time
 
-from docs import chunk_document, load_docs, stats, group_by_tag
+from docs import chunk_document, group_by_tag, load_docs, stats
 from models import Chunk
 from processing import summarize_all
+
 
 async def main():
     # Example usage

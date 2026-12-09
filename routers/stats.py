@@ -1,17 +1,14 @@
-from typing import Annotated
 
-from fastapi import APIRouter, Query
-
+from fastapi import APIRouter
 
 from dependencies import StoreDep
-from models import Stats, Document
 from docs import stats
-
+from models import Stats
 
 router = APIRouter(prefix="/stats", tags=["stats"])
 
-@router.get("/")
-async def get_tags(store: StoreDep) -> Stats:
+@router.get("")
+async def get_stats(store: StoreDep) -> Stats:
     documents = store.all()    
     return stats(documents)
          

@@ -1,5 +1,7 @@
-import pytest
 import asyncio
+
+import pytest
+
 from models import Chunk
 from processing import fake_summarize, summarize_all
 

@@ -1,4 +1,5 @@
 from typing import Self
+
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -13,7 +14,7 @@ class DocumentDetail(BaseModel):
     id: int
     title: str
     tags: list[str]
-    year: int
+    year: int | None = None
     content: str
     word_count: int
 
@@ -31,4 +32,4 @@ class SummarizeResponse(BaseModel):
     doc_title: str
     chunk_count: int
     summaries: list[str]
-    elepsed_seconds: float
+    elapsed_seconds: float

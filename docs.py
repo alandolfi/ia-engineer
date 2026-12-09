@@ -1,10 +1,10 @@
-from pathlib import Path
-from collections.abc import Iterator
 from collections import defaultdict
+from collections.abc import Iterator
+from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from models import Document, Stats, Chunk
+from models import Chunk, Document, Stats
 
 _docs_adapter = TypeAdapter(list[Document])
 

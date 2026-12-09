@@ -1,8 +1,10 @@
 import json
-from pydantic import ValidationError
+
 import pytest
-from models import Document, Stats, Chunk
-from docs import load_docs, stats, group_by_tag, chunk, chunk_document
+from pydantic import ValidationError
+
+from docs import chunk, chunk_document, group_by_tag, load_docs, stats
+from models import Chunk, Document, Stats
 
 
 class TestLoadDocs:

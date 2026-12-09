@@ -1,6 +1,7 @@
 import pytest
 from pydantic import ValidationError
-from models import Document, Stats, Chunk
+
+from models import Chunk, Document, Stats
 
 
 class TestDocument:

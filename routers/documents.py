@@ -1,16 +1,14 @@
 import time
-
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from schemas import DocumentSummary, DocumentDetail,SummarizeResponse, SummarizeRequest
 from dependencies import StoreDep
-from models import Document
 from docs import chunk_document
+from models import Document
 from processing import summarize_all
-
+from schemas import DocumentDetail, DocumentSummary, SummarizeRequest, SummarizeResponse
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
@@ -25,7 +23,7 @@ async def list_documents(filters: Annotated[DocumentFilters, Query()], store: St
     documents = store.list(tag=filters.tag)
     
     return [
-        DocumentSummary(id=doc_id, **doc.model_dump(exclude={"id"}))
+        DocumentSummary(id=doc_id, **doc.model_dump())
         for doc_id, doc in documents[: filters.limit]
     ]    
 
@@ -39,17 +37,17 @@ async def get_document(doc_id: int, store: StoreDep) -> DocumentDetail:
     return DocumentDetail(
         id=doc_id,
         word_count=len(document.content.split()),
-        **document.model_dump(exclude={"id"}),
+        **document.model_dump(),
     )
 
-@router.post("/")
+@router.post("", status_code=201)
 async def create_document(doc: Document, store: StoreDep) -> DocumentDetail:
     doc_id = store.add(doc)
 
     return DocumentDetail(
         id=doc_id,
         word_count=len(doc.content.split()),
-        **doc.model_dump(exclude={"id"}),
+        **doc.model_dump(),
     )
 
 @router.post("/{doc_id}/summarize")
@@ -71,23 +69,5 @@ async def sumarize_document(doc_id:int, params: SummarizeRequest, store: StoreDe
         doc_title=document.title,
         chunk_count=len(chunks),
         summaries=summarize,
-        elepsed_seconds=round(elapsed, 3),
+        elapsed_seconds=round(elapsed, 3),
     )
-
-    
-
-# @router.get("/stats")
-# async def get_stats(store: StoreDep) -> Stats:
-#     documents = store.all()
-#     return stats(documents)
-    
-
-# @router.get("/tags")
-# async def get_tags(store: StoreDep) -> list[str]:
-#     documents = store.all()
-#     print(documents)
-#     tags = set()
-#     for doc in docs:
-#         tags.update(doc.tags)
-#     return list(dict(tags))
-         
