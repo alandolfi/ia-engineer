@@ -20,7 +20,7 @@ class DocumentFilters(BaseModel):
 
 @router.get("")
 async def list_documents(filters: Annotated[DocumentFilters, Query()], store: StoreDep) -> list[DocumentSummary]:
-    documents = store.list(tag=filters.tag)
+    documents = store.list_documents(tag=filters.tag)
     
     return [
         DocumentSummary(id=doc_id, **doc.model_dump())

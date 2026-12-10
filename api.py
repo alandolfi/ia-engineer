@@ -7,11 +7,12 @@ from routers.documents import router as documents_router
 from routers.stats import router as stats_router
 from routers.tags import router as tags_router
 from store import DocumentStore
+from settings import settings
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.store = DocumentStore(load_docs("doc.json"))
+    app.state.store = DocumentStore(load_docs(settings.docs_path))
     yield
 
 app = FastAPI(title="AI Eng API", lifespan=lifespan)

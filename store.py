@@ -8,7 +8,7 @@ class DocumentStore:
             self._docs[i] = doc
         self._next_id = len(docs) + 1
 
-    def list(self, tag: str | None = None) -> list[tuple[int, Document]]:
+    def list_documents(self, tag: str | None = None) -> list[tuple[int, Document]]:
         return [
             (doc_id, doc)
             for doc_id, doc in self._docs.items()
